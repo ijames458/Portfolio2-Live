@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <!-- <link rel="icon" type="image/svg+xml" href="/vite.svg" /> -->
+  <link rel="icon" type="image/png" href="/public/Images/SiteNav/pastablaster_logo.png" />
   <link rel="preload" href="style.css" as="style.css">
   <link rel="preload" href="main.js" as="script">
   <link rel="stylesheet" href="style.css">
@@ -79,6 +79,9 @@
         <li class="monGalleryElement modal" id="monGallery4"></li>
         <li class="monGalleryElement modal" id="monGallery5"></li>
         <li class="monGalleryElement modal" id="monGallery6"></li>
+        <li id="noImagesText">
+          <p class="monText">No pictures yet... Stay Tuned!</p>
+        </li>
       </ul>
     </div>
     <div class="monWindows" id="smallProjectFinder">
@@ -258,7 +261,7 @@
         <div class="pBElementIcon" style="background-image: url(/public/Images/SiteNav/home.svg)"></div>
       </li>
       <li class="pBElementContainer" id="searchMock">
-        <p class="monText">Last Updated: 26/10/2026</p>
+        <p class="monText">Last Updated: 20/12/2026</p>
       </li>
       <li class="pBElementContainer project" id="P1">
         <div class="pBElementIcon" style="background-image: url(/public/Images/ProjectThumb/p1logo.webp)"></div>
@@ -271,6 +274,9 @@
       </li>
       <li class="pBElementContainer project" id="BSC">
         <div class="pBElementIcon" style="background-image: url(/public/Images/ProjectThumb/bsc.webp)"></div>
+      </li>
+      <li class="pBElementContainer project" id="AWS">
+        <div class="pBElementIcon" style="background-image: url(/public/Images/ProjectThumb/aws.webp)"></div>
       </li>
       <li class="pBElementContainer project" id="ANT">
         <div class="pBElementIcon" style="background-image: url(/public/Images/ProjectThumb/antgame.webp)"></div>
@@ -319,8 +325,8 @@
               <p class="iSEpara lapText">x:342 y:24 z:2359 main bas...</p>
             </li>
             <li class="infoSideElement" id="iseBottom">
-              <h2 class="iSEhead lapText">GTAVI CODES</h2>
-              <p class="iSEpara lapText">DO NOT LEAK: -> <- <...</p>
+              <h2 class="iSEhead lapText">Train tier list</h2>
+              <p class="iSEpara lapText">S: 373, 390, 395, 1...</p>
             </li>
           </ul>
           <div id="infoMain">
@@ -354,6 +360,9 @@
             <li class="colElement colMain skillText">
               <p class="lapText">C#</p>
             </li>
+            <li class="colElement colAltMain skillText">
+              <p class="lapText">Python</p>
+            </li>
             <li class="colElement categoryDivide">
               <p class="lapText">Tools</p>
             </li>
@@ -361,7 +370,7 @@
               <p class="lapText">Unity</p>
             </li>
             <li class="colElement colAltMain skillText">
-              <p class="lapText">GitHub</p>
+              <p class="lapText">Git/GitHub</p>
             </li>
             <li class="colElement colMain skillText">
               <p class="lapText">Blender</p>
@@ -374,6 +383,9 @@
             <li class="colElement categoryDivide"></li>
             <li class="colElement colMain profText">
               <p class="lapText">Graduate</p>
+            </li>
+            <li class="colElement colAltMain profText">
+              <p class="lapText">Beginner</p>
             </li>
             <li class="colElement categoryDivide"></li>
             <li class="colElement colMain profText">
@@ -393,11 +405,20 @@
             <li class="colElement categoryDivide"></li>
             <li class="colElement colMain expText">
               <p class="lapText">I have gathered significant experience with C# across my 3-year Game Design and
-                Development degree and my current tenure with L Stands for Winner studios. This experience includes the
-                development of various features and systems used in the studio's main projects and game-jam entries, as
+                Development degree and my current tenure with L Stands for Winner studios, as well as multiple other
+                personal game projects. This experience includes the
+                development of various features and systems used in both my own and the studio's main projects and
+                game-jam entries, as
                 well as the creation and completion of various university programming exercises and assessments,
                 examining
                 topics such as OOP, Optimisation, Modular Design and more.</p>
+            </li>
+            <li class="colElement colAltMain expText">
+              <p class="lapText">My experience with Python so far largely comes from personal projects and other
+                endeavors to explore and build fundamental understanding of the language and how it works, and how I can
+                apply my knowledge of core programming fundamentals and more advanced code architecture practices that I
+                have gathered from work with C# to another language. So far, these have included cheap and cheerful
+                projects such as an aim-trainer in Pygame, and an experimental bot for discord servers.</p>
             </li>
             <li class="colElement categoryDivide"></li>
             <li class="colElement colMain expText">
@@ -406,7 +427,8 @@
                 effective knowledge of its development pipeline.</p>
             </li>
             <li class="colElement colAltMain expText">
-              <p class="lapText">Throughout my tenure with L Stands for Winner, I have made routine use of Github to
+              <p class="lapText">Throughout my tenure with L Stands for Winner, I have made routine use of Git & Github
+                to
                 ensure that project progress is always secure, and to make sure that my version control practices are
                 consistently refreshed and up-to-date, such as assigning development branches to specific fields of the
                 project, isolating experimental features into their own branches, ensuring stable builds are regularly

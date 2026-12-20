@@ -416,17 +416,26 @@ canvas {
   width: 10%;
   height: 80%;
 
+  cursor: pointer;
+
   transition: transform 0.2s ease-in-out;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
   border: solid 1px black;
-  cursor: pointer;
+  visibility: inherit;
 }
 
 .monGalleryElement:hover {
   transform: scale(1.1);
   transition: transform 0.2s ease-in-out;
+}
+
+#noImagesText {
+  font-size: 1.2rem;
+  font-style: italic;
+
+  visibility: collapse;
 }
 
 #sProjWindowTopBar {

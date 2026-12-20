@@ -464,14 +464,27 @@ function OpenProject() {
       projRole.innerText = projectOBJs[i].RoleAct;
 
       var galleryElements = document.getElementsByClassName("monGalleryElement");
+      var noImagesText = document.getElementById("noImagesText");
+      var collapsedElements = 0;
       for (var k = 0; k < projectOBJs[i].Gallery.length; k++) {
         galleryElements[k].style.backgroundImage = "url(./Images/" + projectOBJs[i].ImagesLocation + projectOBJs[i].Gallery[k] + ")";
+        if (projectOBJs[i].Gallery[k] == "") {
+          galleryElements[k].style.visibility = "collapse";
+          collapsedElements++;
+          if (collapsedElements == projectOBJs[i].Gallery.length) {
+            noImagesText.style.visibility = "inherit";
+          }
+        } else {
+          galleryElements[k].style.visibility = "inherit";
+          noImagesText.style.visibility = "collapse";
+        }
       }
 
-      for (k = 0; k < projectLinkButtons.length; k++) {
+      // console.log(projectLinkButtons);
+      for (var k = 0; k < projectLinkButtons.length; k++) {
         if (projectLinkButtons[k].id == "studio") {
           if (projectOBJs[i].Developers == "") {
-            projectLinkButtons[k].style.visibility = "hidden";
+            projectLinkButtons[k].style.visibility = "collapse";
           } else {
             projectLinkButtons[k].style.visibility = "inherit";
             projectLinkButtons[k].setAttribute("href", projectOBJs[i].Developers);
@@ -481,7 +494,7 @@ function OpenProject() {
           }
         } else {
           if (projectOBJs[i].Link == "") {
-            projectLinkButtons[k].style.visibility = "hidden";
+            projectLinkButtons[k].style.visibility = "collapse";
           } else {
             projectLinkButtons[k].style.visibility = "inherit";
             projectLinkButtons[k].setAttribute("href", projectOBJs[i].Link);
@@ -594,7 +607,7 @@ function OpenCV() {
 }
 
 function OpenYT() {
-  window.open("https://www.youtube.com/@space-games4815", "_blank").focus();
+  window.open("https://www.youtube.com/@SquidDoesDev4580", "_blank").focus();
 }
 
 function CloseAbout() {

@@ -146,7 +146,7 @@ export var projectOBJs = [
         "Developers": "https://lstandsforwinner.studio/",
         "StudioLogo": "LSW-Logo.png",
         "StudioBackground": "rgba(0, 0, 0, 1)",
-        "Release": "Demo available November 2023",
+        "Release": "Demo Released: November 2023",
         "Link": "https://lstandsforwinner.itch.io/phoenix-one-demo",
         "About": "A 2D Run-and-Gun Game combining puzzle, quick thinking and action. Run, Jump, Glide, Dash and Shoot your way through numerous puzzling and high-octane alien encounters, as you rush to salvage the fate of the Phoenix One mission and preserve hope for humanity.",
         "Accolades": "L Stands for Winner was chosen to present Phoenix One at the 2023 SXSW Games exhibition in Sydney as part of the student showcase on behalf of Macquarie University, recieving very positive feedback from other students and established industry figures.",
@@ -162,10 +162,10 @@ export var projectOBJs = [
         "id": "FCH",
         "Name": "Fetch!",
         "ProjectBackImg": "linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 59%, rgba(174, 202, 214, 1) 97%), linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 59%, rgba(174, 202, 214, 1) 97%), url('./Images/Projects/FCH/fch-3.JPG') no-repeat",
-        "Developers": "https://www.youtube.com/@space-games4815",
-        "StudioLogo": "tempself.jpg",
+        "Developers": "https://www.youtube.com/@PastaBlasterStudios",
+        "StudioLogo": "pastablaster-portfolio-icon.png",
         "StudioBackground": "rgba(255, 255, 255, 1)",
-        "Release": "Finished: October 2026",
+        "Release": "Released: October 2026",
         "Link": "https://ijames-458.itch.io/fetch",
         "About": "A 2D Platformer game about catching a ball. Navigate the terrain and keep bouncing the ball up in the air until you can catch it at the end!",
         "Accolades": "",
@@ -181,8 +181,8 @@ export var projectOBJs = [
         "id": "PLN",
         "Name": "Thread the Ring",
         "ProjectBackImg": "linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 59%, rgba(255, 255, 255, 1) 97%), linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 59%, rgba(255, 255, 255, 1) 97%), url('./Images/Projects/PLN/ttrtitle.webp') no-repeat",
-        "Developers": "https://www.youtube.com/@space-games4815",
-        "StudioLogo": "tempself.jpg",
+        "Developers": "https://www.youtube.com/@PastaBlasterStudios",
+        "StudioLogo": "pastablaster-portfolio-icon.png",
         "StudioBackground": "rgba(255, 255, 255, 1)",
         "Release": "Finished: 2020",
         "Link": "",
@@ -203,7 +203,7 @@ export var projectOBJs = [
         "Developers": "https://unitguides.mq.edu.au/unit_offerings/156343/unit_guide",
         "StudioLogo": "macqlogo.webp",
         "StudioBackground": "rgba(255, 255, 255, 1)",
-        "Release": "Released: November 2023",
+        "Release": "Finished: November 2023",
         "Link": "", //Not-available-right-now
         "About": "A unique VR experience designed to assist a user in getting ready for sleep. Relax and doze off as you 'watch' the comforting lightshow of a beach-side campfire in front of you, listening to a carefully constructed sleep-inducing soundscape.",
         "Accolades": "This project was chosen by Liminal VR to be put up for commercial use on their store for a short time after development was finished.",
@@ -213,6 +213,25 @@ export var projectOBJs = [
         "ImagesLocation": "Projects/BSC/",
         "Gallery": [
             "bsc-1.JPG", "bsc-2.JPG", "bsc-3.JPG", "bsc-4.JPG", "bsc-5.JPG", "bsc-6.JPG"
+        ]
+    },
+    {
+        "id": "AWS",
+        "Name": "Anti-Wraith-Stroopwafeller",
+        "ProjectBackImg": "linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 59%, rgba(98, 62, 66, 1) 97%), linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 59%, rgba(98, 62, 66, 1) 97%), url('./Images/Projects/AWS/AWS-1.JPG') no-repeat",
+        "Developers": "https://lstandsforwinner.studio/",
+        "StudioLogo": "LSW-Logo.png",
+        "StudioBackground": "rgba(0, 0, 0, 1)",
+        "Release": "Ongoing!",
+        "Link": "",
+        "About": "An infinite-onslaught high-octane PvE game! Armed with otherworld-ly upgrades and your trusty and only-slightly-peculiar waffle-based weapon, run and gun down endless hoards of invading wraiths as you try and protect the gateway to the overworld!",
+        "Accolades": "This project was originally developed in one week for a self-imposed game jam, with the randomly-chosen themes of Ad-Infinitum, Wraith and Stroopwafel! After arriving at the self-imposed deadline, we liked the concept enough that we decided to keep going on the project to try and properly flesh it out.",
+        "RoleAct": "My primary role for this game-jam-turned-project is developer. For this project, I had to do a lot of research into pathfinding algorithms, as we planned on making each wraith use its own pathfinder script to navigate to the target. Thankfully, Unity has an in-built pathfinding system, known as navmesh, which simplified a lot of the development process. I had a lot to learn about A* pathfinding, though, as that is the primary algorithm that the navmesh system uses. I was also responsible for various other bits around the project, such as the game states and designing and composing all the different waves.",
+        "BackgroundCol": "rgba(98, 62, 66, 1)",
+        "TextCol": "rgba(255, 255, 255, 1)",
+        "ImagesLocation": "Projects/AWS/",
+        "Gallery": [
+            "", "", "", "", "", ""
         ]
     },
     {
@@ -266,7 +285,7 @@ export var projectOBJs = [
         "Accolades": "This project was produced for the 15th Pirate Software Game Jam, a 14-day Game Jam with the themes of Alchemy and Shadows.",
         "RoleAct": "My role for this game-jam project was 3D artist. As this was a 2.5D automation game, all the models had to be quite small in order to make sure that, in the inevitable situation where there were many models on the screen at once, they weren't too obstructive. To match the theme of this game, which was all about pretending to be an alchemist by using rickety, old, discount, do-it-yourself machines, I tried to replicate this using basic objects and designs to make them look 'primitive'.",
         "BackgroundCol": "rgba(77, 82, 88, 1)",
-        "TextCol": "rgba(0, 0, 0, 1)",
+        "TextCol": "rgba(255, 255, 255, 1)",
         "ImagesLocation": "Projects/BSM/",
         "Gallery": [
             "bsm-1.JPG", "bsm-2.JPG", "bsm-3.JPG", "bsm-4.JPG", "bsm-5.JPG", "bsm-6.JPG"
@@ -421,11 +440,11 @@ export var funFacts = [
     {
         "id": "fact2",
         "line1": "My highest hour-count on any game is 1130.",
-        "line2": "It's on Splatoon 2, shamefully."
+        "line2": "It's on Splatoon 2, unfortunately."
     },
     {
         "id": "fact3",
-        "line1": "My favourite Football team is Liverpool.",
+        "line1": "My favourite football team is Liverpool.",
         "line2": "20 Times! #YNWA"
     },
 ]
