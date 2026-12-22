@@ -303,6 +303,55 @@ const animationsGroup = new Group();
 
 
 //#region Website Functionality
+// window.onload = function () {
+//   setTimeout(function () {
+//     var xhr = new XMLHttpRequest();
+//     xhr.open('GET', 'Portfolio2-Live/src/main.js');
+//     xhr.send('');
+//     xhr = new XMLHttpRequest();
+//     xhr.open('GET', 'Portfolio2-Live/src/style.css');
+//     xhr.send('');
+//   }, 1000)
+// }
+
+
+//preload gallery images
+for (var i = 0; i < projectOBJs.length; i++) {
+  for (var k = 0; k < projectOBJs[i].Gallery.length; k++) {
+
+  }
+}
+
+
+const imageCache = new Map();
+
+//image preloader
+function preloadImage(url) {
+  const promise = new Promise((resolve, reject) => {
+    let img = new Image();
+
+    img.onload = async () => {
+      try {
+        if (img.decode) {
+          await img.decode();
+        }
+        resolve(url);
+      } catch (err) {
+        reject(err);
+      }
+    };
+
+    img.onerror = (err) => {
+      reject(err);
+    };
+
+    img.src = url;
+  });
+
+  imageCache.set(url, promise)
+  return promise;
+}
+
 //Loading screen management
 var loadingScreen = document.getElementById("loadingScreen");
 window.addEventListener('load', (event) => {
@@ -420,11 +469,22 @@ for (var i = 0; i < phoneButtons.length; i++) {
   phoneButtons[i].addEventListener('click', OpenLink);
 }
 
+//Get all elements of project HTML structure 
 var windowName = document.getElementById("projWindowName");
 var projDisplay = document.getElementById("projectDisplay");
 var smallProjFinder = document.getElementById("smallProjectFinder");
 var smallProjDisplay = document.getElementById("smallProjectProperties");
 var modalContentWindow = document.getElementById("modalContentWindow");
+var projHeadlines = document.getElementById("projHeadlines");
+var projName = document.getElementById("pName");
+var projRelease = document.getElementById("release");
+var projDetails = document.getElementById("projDetails");
+var projAbout = document.getElementById("descText");
+var projAcc = document.getElementById("accText");
+var projRole = document.getElementById("roleText");
+var projGallery = document.getElementById("projGallery");
+var galleryElements = document.getElementsByClassName("monGalleryElement");
+var noImagesText = document.getElementById("noImagesText");
 function OpenProject() {
   projDisplay.style.visibility = "visible";
   projDisplay.style.zIndex = 10;
@@ -432,53 +492,10 @@ function OpenProject() {
   smallProjDisplay.style.zIndex = 9;
   modalContentWindow.style.zIndex = 9;
 
-  var projHeadlines = document.getElementById("projHeadlines");
-  var projName = document.getElementById("pName");
-  var projRelease = document.getElementById("release");
-  var projDetails = document.getElementById("projDetails");
-  var projAbout = document.getElementById("descText");
-  var projAcc = document.getElementById("accText");
-  var projRole = document.getElementById("roleText");
-  var projGallery = document.getElementById("projGallery");
-
   for (i = 0; i < projectBarButtons.length; i++) {
     if (this.id == projectOBJs[i].id) {
-      windowName.innerText = projectOBJs[i].id + ".txt";
-
-      projName.innerText = projectOBJs[i].Name;
-      projRelease.innerText = projectOBJs[i].Release;
-
-      projHeadlines.style.background = projectOBJs[i].ProjectBackImg;
-      projHeadlines.style.backgroundPosition = "90% 50%";
-      projHeadlines.style.backgroundSize = "140%";
-      projHeadlines.style.color = projectOBJs[i].TextCol;
-
-
-      projDetails.style.backgroundColor = projectOBJs[i].BackgroundCol;
-      projDetails.style.color = projectOBJs[i].TextCol;
-      projGallery.style.backgroundColor = projectOBJs[i].BackgroundCol;
-      projGallery.style.color = projectOBJs[i].TextCol;
-
-      projAbout.innerText = projectOBJs[i].About;
-      projAcc.innerText = projectOBJs[i].Accolades;
-      projRole.innerText = projectOBJs[i].RoleAct;
-
-      var galleryElements = document.getElementsByClassName("monGalleryElement");
-      var noImagesText = document.getElementById("noImagesText");
-      var collapsedElements = 0;
-      for (var k = 0; k < projectOBJs[i].Gallery.length; k++) {
-        galleryElements[k].style.backgroundImage = "url(./Images/" + projectOBJs[i].ImagesLocation + projectOBJs[i].Gallery[k] + ")";
-        if (projectOBJs[i].Gallery[k] == "") {
-          galleryElements[k].style.visibility = "collapse";
-          collapsedElements++;
-          if (collapsedElements == projectOBJs[i].Gallery.length) {
-            noImagesText.style.visibility = "inherit";
-          }
-        } else {
-          galleryElements[k].style.visibility = "inherit";
-          noImagesText.style.visibility = "collapse";
-        }
-      }
+      LoadProjectDetails(projectOBJs[i]);
+      LoadProjectGallery(projectOBJs[i]);
 
       // console.log(projectLinkButtons);
       for (var k = 0; k < projectLinkButtons.length; k++) {
@@ -488,9 +505,10 @@ function OpenProject() {
           } else {
             projectLinkButtons[k].style.visibility = "inherit";
             projectLinkButtons[k].setAttribute("href", projectOBJs[i].Developers);
+
+            var curImageURL = "./Images/SiteNav/" + projectOBJs[i].StudioLogo;
             projectLinkButtons[k].style.backgroundImage = "url(./Images/SiteNav/" + projectOBJs[i].StudioLogo;
             projectLinkButtons[k].style.backgroundColor = projectOBJs[i].StudioBackground;
-            console.log(projectOBJs[i].Developers);
           }
         } else {
           if (projectOBJs[i].Link == "") {
@@ -504,6 +522,86 @@ function OpenProject() {
     }
   }
 }
+
+function LoadProjectDetails(curProject) {
+  windowName.innerText = curProject.id + ".txt";
+
+  projName.innerText = curProject.Name;
+  projRelease.innerText = curProject.Release;
+
+  projHeadlines.style.background = curProject.ProjectBackImg;
+  projHeadlines.style.backgroundPosition = "90% 50%";
+  projHeadlines.style.backgroundSize = "140%";
+  projHeadlines.style.color = curProject.TextCol;
+
+
+  projDetails.style.backgroundColor = curProject.BackgroundCol;
+  projDetails.style.color = curProject.TextCol;
+  projGallery.style.backgroundColor = curProject.BackgroundCol;
+  projGallery.style.color = curProject.TextCol;
+
+  projAbout.innerText = curProject.About;
+  projAcc.innerText = curProject.Accolades;
+  projRole.innerText = curProject.RoleAct;
+}
+
+async function LoadProjectGallery(curProject) {
+  var mGalleryElements = document.getElementsByClassName("monGalleryElement");
+  var noImagesText = document.getElementById("noImagesText");
+  var curGallery = curProject.Gallery;
+  var collapsedElements = 0;
+
+  const imageURLS = curGallery.map(image => {
+    if (image == "") {
+      return "";
+    }
+    return "./Images/" + curProject.ImagesLocation + image;
+  });
+
+  const preloadResults = await Promise.allSettled(
+    imageURLS.map(url => {
+      if (url == "") {
+        return Promise.resolve("");
+      } else {
+        return preloadImage(url);
+      }
+    })
+  );
+
+  for (var i = 0; i < curGallery.length; i++) {
+    console.log(preloadResults[i].value)
+    if (curGallery[i] == "") {
+      mGalleryElements[i].style.visibility = "collapse";
+      collapsedElements++;
+      if (collapsedElements == curGallery.length) {
+        noImagesText.style.visibility = "inherit";
+      }
+    } else if (preloadResults[i].status == "fulfilled") {
+      var curImageURL = "url(" + preloadResults[i].value + ")"
+
+      mGalleryElements[i].style.backgroundImage = curImageURL;
+
+      mGalleryElements[i].style.visibility = "inherit";
+      noImagesText.style.visibility = "collapse";
+    } else {
+      mGalleryElements[i].style.visibility = "collapse";
+      console.error(preloadResults[i].reason);
+    }
+  }
+}
+
+// async function loadImages(imagesToLoad) {
+//   const preloadResults = await Promise.allSettled(
+//     imagesToLoad.map(url => {
+//       if (url == "") {
+//         return Promise.resolve("");
+//       } else {
+//         return preloadImage(url);
+//       }
+//     })
+//   );
+//   return preloadResults
+// }
 
 function OpenProjLink() {
   for (i = 0; i < projectLinkButtons.length; i++) {
@@ -522,7 +620,7 @@ function OpenSmallProjectFinder() {
   modalContentWindow.style.zIndex = 9;
 }
 
-var galleryElements = document.getElementsByClassName("sGalleryElement");
+var sGalleryElements = document.getElementsByClassName("sGalleryElement");
 var sGalleryVideo = document.getElementById("sGalleryVideo");
 function OpenSmallProject() {
   smallProjDisplay.style.visibility = "visible";
@@ -533,6 +631,7 @@ function OpenSmallProject() {
 
   var sProjName = document.getElementById("sProjName");
   var sProjType = document.getElementById("sProjType");
+  var sProjFinish = document.getElementById("sProjFinish")
   var sProjDesc = document.getElementById("sProjDesc");
 
   var tempArray = [];
@@ -556,18 +655,45 @@ function OpenSmallProject() {
       sProjType.innerText = smallProjectOBJs[i].Type;
       sProjFinish.innerText = smallProjectOBJs[i].Finish;
       sProjDesc.innerText = smallProjectOBJs[i].Desc;
-      for (var k = 0; k < smallProjectOBJs[i].Gallery.length; k++) {
-        var string = smallProjectOBJs[i].Gallery[k];
-        galleryElements[k].style.visibility = "inherit"
-        if (string.substring(string.length - 4) == "webm" && smallProjectOBJs[i].id == this.id) {
-          galleryElements[k].style.backgroundImage = "";
-          sGalleryVideo.setAttribute("src", "./Videos/" + smallProjectOBJs[i].Gallery[k]);
-        } else {
-          galleryElements[k].style.backgroundImage = "url(./Images/" + smallProjectOBJs[i].ImagesLocation + smallProjectOBJs[i].Gallery[k] + ")";
-          console.log(galleryElements[k].style.backgroundImage);
-        }
-      }
+
+      LoadSmallProjectGallery(smallProjectOBJs[i])
       break;
+    }
+  }
+}
+
+async function LoadSmallProjectGallery(curSmallProject) {
+  var curGallery = curSmallProject.Gallery
+
+  const imageURLS = curGallery.map(image => {
+    if (image == "") {
+      return "";
+    }
+    return "./Images/" + curSmallProject.ImagesLocation + image;
+  });
+
+  const preloadResults = await Promise.allSettled(
+    imageURLS.map(url => {
+      if (url == "") {
+        return Promise.resolve("");
+      } else {
+        return preloadImage(url);
+      }
+    })
+  );
+
+  for (var i = 0; i < curGallery.length; i++) {
+    var string = curGallery[i];
+    sGalleryElements[i].style.visibility = "inherit"
+    console.log(preloadResults[i].value);
+    if (string.substring(string.length - 4) == "webm") {
+      sGalleryElements[i].style.backgroundImage = "";
+      sGalleryVideo.setAttribute("src", "./Videos/" + curGallery[i]);
+    } else if (preloadResults[i].status == "fulfilled") {
+      var curImageURL = "url(" + preloadResults[i].value + ")"
+      sGalleryElements[i].style.backgroundImage = curImageURL;
+    } else {
+      console.error(preloadResults[i].reason);
     }
   }
 }
