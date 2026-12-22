@@ -396,7 +396,7 @@ export var smallProjectOBJs = [
         "Desc": "A basic Python aim trainer, using Pygame! Pygame's drawing systems meant taking unique approaches to getting everything on-screen to update properly, essentially erasing everything on-screen every frame and then drawing it again if it were to be updated. Complete with a streak score and health system!",
         "ImagesLocation": "SmallProjects/Aim/",
         "Gallery": [
-            "aim.webm"
+            "aim.webm", "", "", "", "", ""
         ]
     },
     {
@@ -407,16 +407,12 @@ export var smallProjectOBJs = [
         "Desc": "A somewhat arcade-y car controller built using C#. This is an entirely physics approach, with the controller making heavy use of raycasters to calculate the forces required for suspension, grip, acceleration and braking. A very challenging project, but personally very rewarding when it works properly!",
         "ImagesLocation": "SmallProjects/Car/",
         "Gallery": [
-            "car.webm"
+            "car.webm", "", "", "", "", ""
         ]
     },
 ]
 
 export var aboutWindowsOBJs = [
-    // {
-    //     "Name": "abHome",
-    //     "Open": "home"
-    // },
     {
         "Name": "introBar",
         "Open": "introduction"

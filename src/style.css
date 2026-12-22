@@ -1076,7 +1076,7 @@ canvas {
 .expText p {
   text-align: left;
   padding-left: 8px;
-  font-size: clamp(0.563rem, 2vh - 0.2rem, 0.813rem);
+  font-size: clamp(0.563rem, 2vh - 0.35rem, 0.813rem);
 }
 
 #funFacts {

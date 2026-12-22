@@ -323,34 +323,34 @@ for (var i = 0; i < projectOBJs.length; i++) {
 }
 
 
-const imageCache = new Map();
+// const imageCache = new Map();
 
-//image preloader
-function preloadImage(url) {
-  const promise = new Promise((resolve, reject) => {
-    let img = new Image();
+// //image preloader
+// function preloadImage(url) {
+//   const promise = new Promise((resolve, reject) => {
+//     let img = new Image();
 
-    img.onload = async () => {
-      try {
-        if (img.decode) {
-          await img.decode();
-        }
-        resolve(url);
-      } catch (err) {
-        reject(err);
-      }
-    };
+//     img.onload = async () => {
+//       try {
+//         if (img.decode) {
+//           await img.decode();
+//         }
+//         resolve(url);
+//       } catch (err) {
+//         reject(err);
+//       }
+//     };
 
-    img.onerror = (err) => {
-      reject(err);
-    };
+//     img.onerror = (err) => {
+//       reject(err);
+//     };
 
-    img.src = url;
-  });
+//     img.src = url;
+//   });
 
-  imageCache.set(url, promise)
-  return promise;
-}
+//   imageCache.set(url, promise)
+//   return promise;
+// }
 
 //Loading screen management
 var loadingScreen = document.getElementById("loadingScreen");
@@ -451,6 +451,10 @@ cVButton.addEventListener('click', OpenCV);
 var yTButton = document.getElementById("yTBar");
 yTButton.addEventListener('click', OpenYT);
 
+//Button to open original portfolio site
+var ptFButton = document.getElementById("ptFBar");
+ptFButton.addEventListener('click', OpenPortfolio1);
+
 //Buttons that scroll the facts gallery
 var fFbuttons = document.getElementsByClassName("fFButton");
 for (var i = 0; i < fFbuttons.length; i++) {
@@ -545,47 +549,42 @@ function LoadProjectDetails(curProject) {
   projRole.innerText = curProject.RoleAct;
 }
 
-async function LoadProjectGallery(curProject) {
+function LoadProjectGallery(curProject) {
   var mGalleryElements = document.getElementsByClassName("monGalleryElement");
   var noImagesText = document.getElementById("noImagesText");
   var curGallery = curProject.Gallery;
   var collapsedElements = 0;
 
-  const imageURLS = curGallery.map(image => {
-    if (image == "") {
-      return "";
-    }
-    return "./Images/" + curProject.ImagesLocation + image;
-  });
+  // const imageURLS = curGallery.map(image => {
+  //   if (image == "") {
+  //     return "";
+  //   }
+  //   return "./Images/" + curProject.ImagesLocation + image;
+  // });
 
-  const preloadResults = await Promise.allSettled(
-    imageURLS.map(url => {
-      if (url == "") {
-        return Promise.resolve("");
-      } else {
-        return preloadImage(url);
-      }
-    })
-  );
+  // const preloadResults = await Promise.allSettled(
+  //   imageURLS.map(url => {
+  //     if (url == "") {
+  //       return Promise.resolve("");
+  //     } else {
+  //       return preloadImage(url);
+  //     }
+  //   })
+  // );
 
   for (var i = 0; i < curGallery.length; i++) {
-    console.log(preloadResults[i].value)
+    mGalleryElements[i].style.backgroundImage = "";
     if (curGallery[i] == "") {
       mGalleryElements[i].style.visibility = "collapse";
       collapsedElements++;
       if (collapsedElements == curGallery.length) {
         noImagesText.style.visibility = "inherit";
       }
-    } else if (preloadResults[i].status == "fulfilled") {
-      var curImageURL = "url(" + preloadResults[i].value + ")"
-
+    } else {
+      var curImageURL = "url(./Images/" + curProject.ImagesLocation + curGallery[i] + ")";
       mGalleryElements[i].style.backgroundImage = curImageURL;
-
       mGalleryElements[i].style.visibility = "inherit";
       noImagesText.style.visibility = "collapse";
-    } else {
-      mGalleryElements[i].style.visibility = "collapse";
-      console.error(preloadResults[i].reason);
     }
   }
 }
@@ -636,8 +635,8 @@ function OpenSmallProject() {
 
   var tempArray = [];
 
-  for (i = 0; i < galleryElements.length; i++) {
-    tempArray[i] = galleryElements[i]
+  for (i = 0; i < sGalleryElements.length; i++) {
+    tempArray[i] = sGalleryElements[i]
   }
 
   tempArray.forEach(element => {
@@ -662,38 +661,37 @@ function OpenSmallProject() {
   }
 }
 
-async function LoadSmallProjectGallery(curSmallProject) {
+function LoadSmallProjectGallery(curSmallProject) {
   var curGallery = curSmallProject.Gallery
 
-  const imageURLS = curGallery.map(image => {
-    if (image == "") {
-      return "";
-    }
-    return "./Images/" + curSmallProject.ImagesLocation + image;
-  });
+  // const imageURLS = curGallery.map(image => {
+  //   if (image == "" || image.substring(image.length - 4) == "webm") {
+  //     return "";
+  //   }
+  //   return "./Images/" + curSmallProject.ImagesLocation + image;
+  // });
 
-  const preloadResults = await Promise.allSettled(
-    imageURLS.map(url => {
-      if (url == "") {
-        return Promise.resolve("");
-      } else {
-        return preloadImage(url);
-      }
-    })
-  );
-
+  // const preloadResults = await Promise.allSettled(
+  //   imageURLS.map(url => {
+  //     if (url == "") {
+  //       return Promise.resolve("");
+  //     } else {
+  //       return preloadImage(url);
+  //     }
+  //   })
+  // );
   for (var i = 0; i < curGallery.length; i++) {
     var string = curGallery[i];
-    sGalleryElements[i].style.visibility = "inherit"
-    console.log(preloadResults[i].value);
-    if (string.substring(string.length - 4) == "webm") {
+    if (string == "") {
+      sGalleryElements[i].style.visibility = "collapse"
+    } else if (string.substring(string.length - 4) == "webm") {
       sGalleryElements[i].style.backgroundImage = "";
       sGalleryVideo.setAttribute("src", "./Videos/" + curGallery[i]);
-    } else if (preloadResults[i].status == "fulfilled") {
-      var curImageURL = "url(" + preloadResults[i].value + ")"
-      sGalleryElements[i].style.backgroundImage = curImageURL;
+      sGalleryElements[i].style.visibility = "inherit"
     } else {
-      console.error(preloadResults[i].reason);
+      var curImageURL = "url(./Images/" + curSmallProject.ImagesLocation + curGallery[i] + ")"
+      sGalleryElements[i].style.backgroundImage = curImageURL;
+      sGalleryElements[i].style.visibility = "inherit"
     }
   }
 }
@@ -717,8 +715,9 @@ function OpenModalMedia() {
 }
 
 function OpenAbout() {
-  for (i = 0; i < aboutButtons.length; i++) {
-    var curButton = aboutWindowsOBJs[i].Open
+  var curButton;
+  for (i = 0; i < aboutButtons.length - 2; i++) {
+    curButton = aboutWindowsOBJs[i].Open;
     var curWindow = document.getElementById(curButton);
     curWindow.style.zIndex = 9;
     if (this.id == aboutWindowsOBJs[i].Name) {
@@ -734,6 +733,10 @@ function OpenCV() {
 
 function OpenYT() {
   window.open("https://www.youtube.com/@SquidDoesDev4580", "_blank").focus();
+}
+
+function OpenPortfolio1() {
+  window.open("https://ijames458.github.io/", "_blank").focus();
 }
 
 function CloseAbout() {
